@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 4 Gatitos</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .cat-box {
+            position: relative;
+            margin: 30px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cat-icon {
+            font-size: 70px;
+            transition: transform 0.3s ease;
+        }
+
+        .cat-box:hover .cat-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Estilo del Globo de Texto */
+        .bubble {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            border: 2px solid #f06292;
+            width: 140px;
+            font-size: 0.9rem;
+            color: #880e4f;
+            display: none;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        /* Triángulo del globo */
+        .bubble::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cat-box" onclick="hablar(this)">
+        <div class="bubble" id="frase-1"></div>
+        <div class="cat-icon">🐱</div>
+    </div>
+
+    <div class="cat-box" onclick="hablar(this)">
+        <div class="bubble" id="frase-2"></div>
+        <div class="cat-icon">🐈</div>
+    </div>
+
+    <div class="cat-box" onclick="hablar(this)">
+        <div class="bubble" id="frase-3"></div>
+        <div class="cat-icon">😻</div>
+    </div>
+
+    <div class="cat-box" onclick="hablar(this)">
+        <div class="bubble" id="frase-4"></div>
+        <div class="cat-icon">😸</div>
+    </div>
+
+    <script>
+        // ==========================================
+        // EDITAR FRASES AQUÍ:
+        // ==========================================
+        const frases = {
+            "frase-1": "Hola Abigail te vez hermosa hoy uwu.",
+            "frase-2": "Miau Te amo mucho mucho",
+            "frase-3": "Eres la mejor la luz de mis ojos",
+            "frase-4": "Dame un abrazo y un besito preciosa"
+        };
+
+        // Función para asignar las frases al cargar
+        window.onload = () => {
+            for (let id in frases) {
+                document.getElementById(id).innerText = frases[id];
+            }
+        };
+
+        // Función para mostrar el globo
+        function hablar(elemento) {
+            const globo = elemento.querySelector('.bubble');
+            
+            // Ocultar otros globos abiertos si hubiera
+            document.querySelectorAll('.bubble').forEach(b => b.style.display = 'none');
+            
+            // Mostrar el actual
+            globo.style.display = 'block';
+
+            // Desaparece a los 4 segundos
+            setTimeout(() => {
+                globo.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
